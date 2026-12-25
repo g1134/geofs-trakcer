@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remote control - GeoFS Sky Tracker</title>
+<meta name="theme-color" content="#0a1226">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230a1226'/%3E%3Cpath fill='%23ffffff' d='M12 2c.9 0 1.5.9 1.5 2v5.2l8 4.6V16l-8-2.2v4.4l2.2 1.7v1.6L12 20.6l-3.7 1V20l2.2-1.7v-4.4L2.5 16v-2.2l8-4.6V4c0-1.1.6-2 1.5-2z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/pages.css">
+</head>
+<body class="page">
+<header class="topbar">
+  <a class="brand" href="/" aria-label="GeoFS Sky Tracker live map">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".45"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".7"/><path d="M12 12 19 5" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="1.6" fill="var(--accent)"/></svg>
+    <span>GeoFS Sky Tracker</span>
+  </a>
+  <nav class="topbar-right" aria-label="Pages">
+    <a class="btn" href="/">Live map</a>
+    <a class="btn" href="/profile">My profile</a>
+  </nav>
+</header>
+
+<main class="container">
+  <header class="page-head">
+    <h1>Remote control</h1>
+    <p class="lead">Fly your own plane from the radar: autopilot and cockpit switches, sent to the GeoFS panel you are tracking with.</p>
+  </header>
+
+  <p id="loading" class="muted">Loading...</p>
+
+  <section id="vSignin" class="block narrow" hidden>
+    <h2>Sign in first</h2>
+    <p class="muted">Remote control only works for the pilot who is signed in and linked to this GeoFS panel.</p>
+    <p class="submit-row"><a class="btn primary discord" href="/api/auth/discord">Sign in with Discord</a></p>
+  </section>
+
+  <section id="vNotReady" class="block narrow" hidden>
+    <h2 id="nrTitle">Not connected</h2>
+    <ol id="nrSteps" class="steps"></ol>
+  </section>
+
+  <div id="vPanel" hidden>
+    <div class="rc-status block wide">
+      <div><strong id="rcFlight">-</strong> <span id="rcRoute" class="muted"></span></div>
+      <span id="rcLive" class="rc-live">Connected</span>
+    </div>
+
+    <div class="split top-gap">
+      <section class="block" aria-labelledby="hAp">
+        <h2 id="hAp">Autopilot</h2>
+        <p id="apNow" class="muted" role="status">Autopilot state unknown.</p>
+        <div class="submit-row">
+          <button class="btn primary" type="button" data-cmd="ap_on">Autopilot on</button>
+          <button class="btn" type="button" data-cmd="ap_off">Autopilot off</button>
+        </div>
+        <form class="rc-form" data-cmd="ap_heading"><label for="iHdg">Heading</label><input id="iHdg" type="number" inputmode="numeric" min="0" max="360" step="1" placeholder="270"><span class="unit">deg</span><button class="btn" type="submit">Set</button></form>
+        <form class="rc-form" data-cmd="ap_altitude"><label for="iAlt">Altitude</label><input id="iAlt" type="number" inputmode="numeric" min="0" max="60000" step="100" placeholder="35000"><span class="unit">ft</span><button class="btn" type="submit">Set</button></form>
+        <form class="rc-form" data-cmd="ap_speed"><label for="iSpd">Speed</label><input id="iSpd" type="number" inputmode="numeric" min="40" max="700" step="1" placeholder="250"><span class="unit">kt</span><button class="btn" type="submit">Set</button></form>
+        <form class="rc-form" data-cmd="ap_vs"><label for="iVs">Vertical speed</label><input id="iVs" type="number" inputmode="numeric" min="-6000" max="6000" step="100" placeholder="-700"><span class="unit">fpm</span><button class="btn" type="submit">Set</button></form>
+      </section>
+
+      <section class="block" aria-labelledby="hSw">
+        <h2 id="hSw">Cockpit switches</h2>
+        <p class="muted">GeoFS does not tell us the current position of these, so each button switches it once.</p>
+        <div class="sw-grid">
+          <button class="btn" type="button" data-cmd="gear_toggle">Landing gear</button>
+          <button class="btn" type="button" data-cmd="flaps_down">Flaps down</button>
+          <button class="btn" type="button" data-cmd="flaps_up">Flaps up</button>
+          <button class="btn" type="button" data-cmd="airbrakes_toggle">Speed brakes</button>
+          <button class="btn" type="button" data-cmd="parking_brake_toggle">Parking brake</button>
+        </div>
+        <p class="muted small">The gear is locked on the ground and the parking brake only works on the ground.</p>
+      </section>
+    </div>
+
+    <section class="block wide" aria-labelledby="hLg">
+      <h2 id="hLg">Sent commands</h2>
+      <p id="lgEmpty" class="muted">Nothing sent yet.</p>
+      <ul id="lgList" class="cmdlog"></ul>
+    </section>
+  </div>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="/control.js"></script>
+<script src="/nav.js"></script>
+</body>
+</html>
