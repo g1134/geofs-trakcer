@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Photo review - GeoFS Sky Tracker</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/pages.css">
+</head>
+<body class="page">
+<header class="topbar">
+  <a class="brand" href="/"><span>GeoFS Sky Tracker</span></a>
+  <nav class="topbar-right" aria-label="Pages"><a class="btn" href="/">Live map</a><a class="btn" href="/photos">Aircraft photos</a></nav>
+</header>
+<main class="container">
+  <header class="page-head">
+    <h1>Photo review</h1>
+    <p class="lead" id="mode">Enter the admin key to review photos.</p>
+  </header>
+
+  <section class="block" id="login">
+    <form id="loginForm" class="admin-bar">
+      <label class="field"><span>Admin key</span><input id="key" type="password" autocomplete="current-password" spellcheck="false"></label>
+      <button class="btn primary" type="submit" style="align-self:end">Open review page</button>
+      <p id="loginMsg" class="small muted" style="align-self:end" role="status"></p>
+    </form>
+    <p class="muted small">The key is in the server window when it first starts, in <code>data/admin-key.txt</code>, or it is the <code>ADMIN_KEY</code> you set.</p>
+  </section>
+
+  <section id="panel" hidden>
+    <div class="tabs-row">
+      <button class="btn" type="button" data-tab="pending" aria-pressed="true">Needs review <span id="nPending">0</span></button>
+      <button class="btn" type="button" data-tab="approved" aria-pressed="false">Live <span id="nApproved">0</span></button>
+      <button class="btn" type="button" id="signout" style="margin-left:auto">Sign out</button>
+    </div>
+    <div id="agrid" class="admin-grid"></div>
+    <p id="aempty" class="empty-note" hidden></p>
+    <div class="more"><button id="amore" class="btn" type="button" hidden>Show more</button></div>
+  </section>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="/admin.js"></script>
+</body>
+</html>
